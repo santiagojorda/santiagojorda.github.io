@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Santiago Jorda · Productor musical e ingeniería de software</title>
+<meta name="description" content="Productor musical (Ableton) y estudiante de Ingeniería en Informática en la UBA. Proyectos y repositorios para estudiantes de FIUBA.">
+<style>
+  :root {
+    --bg: #ffffff;
+    --surface: #f6f7f9;
+    --text: #14161a;
+    --muted: #5f6672;
+    --line: #e5e7eb;
+    --accent: #2f5bea;
+    --radius: 14px;
+    --maxw: 960px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 20px; }
+
+  /* Nav */
+  header.nav { border-bottom: 1px solid var(--line); position: sticky; top: 0; background: rgba(255,255,255,.92); backdrop-filter: blur(8px); z-index: 10; }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 56px; }
+  .nav strong { font-weight: 650; }
+  .nav nav { display: flex; gap: 20px; font-size: 14px; }
+  .nav nav a { color: var(--muted); }
+  .nav nav a:hover { color: var(--text); text-decoration: none; }
+
+  /* Hero */
+  .hero { padding: 64px 0 48px; display: grid; grid-template-columns: 160px 1fr; gap: 36px; align-items: center; }
+  .hero img { width: 160px; height: 160px; border-radius: 50%; object-fit: cover; border: 1px solid var(--line); }
+  .hero h1 { margin: 0 0 8px; font-size: clamp(30px, 5vw, 44px); line-height: 1.15; letter-spacing: -.02em; }
+  .hero p { margin: 0 0 20px; color: var(--muted); font-size: 18px; max-width: 54ch; }
+  .btns { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn { display: inline-block; padding: 9px 16px; border-radius: 999px; font-size: 14px; font-weight: 550; border: 1px solid var(--line); color: var(--text); }
+  .btn:hover { text-decoration: none; background: var(--surface); }
+  .btn.primary { background: var(--text); color: #fff; border-color: var(--text); }
+  .btn.primary:hover { background: #2b2f36; }
+
+  /* Secciones */
+  section { padding: 48px 0; border-top: 1px solid var(--line); }
+  section h2 { margin: 0 0 6px; font-size: 26px; letter-spacing: -.01em; }
+  .lead { margin: 0 0 28px; color: var(--muted); max-width: 62ch; }
+
+  /* Tarjetas */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+  .card { display: flex; flex-direction: column; gap: 8px; padding: 20px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); color: inherit; transition: transform .15s, border-color .15s; }
+  .card:hover { text-decoration: none; transform: translateY(-2px); border-color: #c9cdd4; }
+  .card { min-width: 0; }
+  .card h3 { margin: 0; font-size: 18px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; flex: 1; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+  .tag { font-size: 12px; padding: 2px 9px; border-radius: 999px; background: #fff; border: 1px solid var(--line); color: var(--muted); }
+  .card .more { font-size: 13px; color: var(--accent); font-weight: 550; margin-top: 4px; }
+
+
+  /* Imagen de proyecto */
+  .media { aspect-ratio: 16 / 10; border-radius: 10px; overflow: hidden; display: flex; align-items: center; justify-content: center; margin-bottom: 6px; border: 1px solid var(--line); }
+  .media img { display: block; }
+  .media.cover img { width: 100%; height: 100%; object-fit: cover; }
+  .media.icon { background: linear-gradient(135deg, #e6faf5, #d3f3ec); }
+  .media.icon img { height: 62%; width: auto; border-radius: 22%; box-shadow: 0 8px 24px rgba(20,120,100,.25); }
+  .media.phones { background: linear-gradient(135deg, #2a2438, #14121c); align-items: flex-end; gap: 14px; padding-top: 18px; }
+  .media.phones img { height: 100%; width: auto; max-width: 42%; object-fit: cover; object-position: top; border-radius: 14px 14px 0 0; border: 2px solid #3b3550; border-bottom: 0; }
+
+  /* Estudiantes */
+  .students { background: var(--surface); }
+  .students .card { background: #fff; }
+  .stars { font-size: 13px; color: var(--muted); font-weight: 500; white-space: nowrap; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .filter { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+  .filter button { font: inherit; font-size: 13px; padding: 5px 13px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--muted); cursor: pointer; }
+  .filter button[aria-pressed="true"] { background: var(--text); color: #fff; border-color: var(--text); }
+  .card.hidden { display: none; }
+
+  footer { padding: 32px 0 48px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+
+  /* Mobile */
+  @media (max-width: 640px) {
+    .hero { grid-template-columns: 1fr; text-align: center; justify-items: center; padding: 40px 0 32px; gap: 20px; }
+    .hero img { width: 128px; height: 128px; }
+    .btns { justify-content: center; }
+    .nav nav { gap: 14px; }
+    .grid { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <strong>Santiago Jorda</strong>
+    <nav>
+      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#estudiantes">Estudiantes</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="hero" id="sobre-mi">
+      <img src="assets/avatar.jpg" alt="Foto de perfil de Santiago Jorda">
+      <div>
+        <h1>Hola, soy Santiago.</h1>
+        <p>Productor musical en Ableton y estudiante de Ingeniería en Informática en la UBA. Construyo herramientas que cruzan música y software, y comparto mis apuntes de la facultad.</p>
+        <div class="btns">
+          <a class="btn primary" href="#proyectos">Ver proyectos</a>
+          <a class="btn" href="#estudiantes">Repos para estudiantes</a>
+          <a class="btn" href="https://github.com/santiagojorda">GitHub</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="proyectos">
+    <div class="wrap">
+      <h2>Proyectos</h2>
+      <p class="lead">Herramientas propias, sobre todo para música en vivo y producción. El código de la mayoría está abierto en GitHub.</p>
+      <div class="grid">
+
+        <div class="card">
+          <div class="media phones"><img src="assets/setlist-carril.png" alt="Maicol Setlist: vista Carril en el celular" loading="lazy"><img src="assets/setlist-setlist.png" alt="Maicol Setlist: lista de temas en el celular" loading="lazy"></div>
+          <div class="row"><h3>Maicol Setlist</h3></div>
+          <p>Sincronizador para shows en vivo: un device de Max for Live que manda desde Ableton qué suena y qué viene, y una web local donde cada músico de la banda lo sigue en su celular con su propio machete.</p>
+          <div class="tags"><span class="tag">Max for Live</span><span class="tag">JavaScript</span><span class="tag">Ableton</span></div>
+          <span class="more" style="color:var(--muted)">Repositorio privado</span>
+        </div>
+
+        <a class="card" href="https://github.com/santiagojorda/maschine-mk3-driver">
+          <div class="media cover"><img src="assets/maschine.jpg" alt="Maschine MK3 con sus pantallas controladas por el driver" loading="lazy"></div>
+          <div class="row"><h3>Maschine MK3 Driver</h3><span class="stars">★ 2</span></div>
+          <p>Librería de Python no oficial para dibujar en las dos pantallas a color de la Native Instruments Maschine MK3 por USB, sin el software de NI.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">USB</span><span class="tag">Hardware</span></div>
+          <span class="more">Ver en GitHub →</span>
+        </a>
+
+        <a class="card" href="https://github.com/santiagojorda/maicol-cam">
+          <div class="media icon"><img src="assets/maicol-cam.png" alt="Logo de Maicol Cam" loading="lazy"></div>
+          <div class="row"><h3>Maicol Cam</h3><span class="stars">★ 1</span></div>
+          <p>Ventana flotante de cámara web simple, ligera y sin bordes para Windows. Ideal para streams y grabaciones.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Windows</span></div>
+          <span class="more">Ver en GitHub →</span>
+        </a>
+
+        <a class="card" href="https://github.com/santiagojorda/Baul">
+          <div class="media phones"><img src="assets/baul-menu.jpg" alt="Baul: pantalla de reglas" loading="lazy"><img src="assets/baul-historial.jpg" alt="Baul: pantalla de historial" loading="lazy"></div>
+          <div class="row"><h3>Baul</h3><span class="stars">★ 1</span></div>
+          <p>App nativa de Android que sube fotos y videos de tus carpetas a Google Photos o Drive según reglas, y borra el original al confirmar.</p>
+          <div class="tags"><span class="tag">Kotlin</span><span class="tag">Android</span></div>
+          <span class="more">Ver en GitHub →</span>
+        </a>
+
+
+      </div>
+    </div>
+  </section>
+
+  <section id="estudiantes" class="students">
+    <div class="wrap">
+      <h2>Repos para estudiantes de FIUBA</h2>
+      <p class="lead">Resúmenes, parciales y finales resueltos, TPs, diapositivas y notas de clase, organizados por materia. Si te sirvió, dejá una estrella ★.</p>
+
+      <div class="filter" role="group" aria-label="Filtrar por área">
+        <button aria-pressed="true" data-f="all">Todas</button>
+        <button aria-pressed="false" data-f="mat">Matemática</button>
+        <button aria-pressed="false" data-f="sis">Sistemas</button>
+        <button aria-pressed="false" data-f="prog">Programación</button>
+        <button aria-pressed="false" data-f="gest">Gestión</button>
+      </div>
+
+      <div class="grid" id="lista">
+        <a class="card" data-a="mat" href="https://github.com/santiagojorda/FIUBA-probabilidad-y-estadistica"><div class="row"><h3>Probabilidad y Estadística</h3><span class="stars">★ 31</span></div><p>Material, resúmenes y ejercicios.</p></a>
+        <a class="card" data-a="sis" href="https://github.com/santiagojorda/FIUBA-sistemas-operativos"><div class="row"><h3>Sistemas Operativos</h3><span class="stars">★ 18</span></div><p>Resúmenes, parciales resueltos, videos y TPs.</p><div class="tags"><span class="tag">C</span></div></a>
+        <a class="card" data-a="prog" href="https://github.com/santiagojorda/FIUBA-programacion-concurrente"><div class="row"><h3>Programación Concurrente</h3><span class="stars">★ 6</span></div><p>Resúmenes, parciales y finales resueltos, TPs y diapositivas.</p><div class="tags"><span class="tag">Rust</span></div></a>
+        <a class="card" data-a="sis" href="https://github.com/santiagojorda/FIUBA-redes"><div class="row"><h3>Redes</h3><span class="stars">★ 6</span></div><p>Parciales, notas, diapositivas y TPs.</p></a>
+        <a class="card" data-a="prog" href="https://github.com/santiagojorda/FIUBA-teoria-de-algoritmos"><div class="row"><h3>Teoría de Algoritmos</h3><span class="stars">★ 5</span></div><p>Apuntes y resoluciones.</p><div class="tags"><span class="tag">Python</span></div></a>
+        <a class="card" data-a="sis" href="https://github.com/santiagojorda/FIUBA-base-de-datos"><div class="row"><h3>Base de Datos</h3><span class="stars">★ 5</span></div><p>Resúmenes de la cátedra.</p></a>
+        <a class="card" data-a="gest" href="https://github.com/santiagojorda/FIUBA-ingenieria-software-I"><div class="row"><h3>Ingeniería de Software I</h3><span class="stars">★ 5</span></div><p>Material y resúmenes.</p></a>
+        <a class="card" data-a="gest" href="https://github.com/santiagojorda/FIUBA-gestion-de-desarrollo-de-sistemas-informaticos"><div class="row"><h3>Gestión del Desarrollo</h3><span class="stars">★ 3</span></div><p>Notas y bibliografía.</p></a>
+        <a class="card" data-a="gest" href="https://github.com/santiagojorda/FIUBA-ingenieria-software-II"><div class="row"><h3>Ingeniería de Software II</h3><span class="stars">★ 3</span></div><p>Material de la cátedra.</p><div class="tags"><span class="tag">Ruby</span></div></a>
+        <a class="card" data-a="mat" href="https://github.com/santiagojorda/FIUBA-modelos-y-optimizacion"><div class="row"><h3>Modelos y Optimización</h3><span class="stars">★ 3</span></div><p>Material, resúmenes y ejercicios.</p></a>
+        <a class="card" data-a="prog" href="https://github.com/santiagojorda/FIUBA-taller-de-programacion"><div class="row"><h3>Taller de Programación</h3><span class="stars">★ 3</span></div><p>Resúmenes, apuntes, TPs y resueltos.</p><div class="tags"><span class="tag">C++</span></div></a>
+        <a class="card" data-a="mat" href="https://github.com/santiagojorda/FIUBA-modelacion-numerica"><div class="row"><h3>Modelación Numérica</h3><span class="stars">★ 2</span></div><p>Guías, parciales, finales y clases grabadas.</p></a>
+        <a class="card" data-a="gest" href="https://github.com/santiagojorda/FIUBA-Empresas-base-tecnologica-II"><div class="row"><h3>Empresas de Base Tecnológica II</h3><span class="stars">★ 2</span></div><p>Material, resúmenes y videos.</p></a>
+        <a class="card" data-a="sis" href="https://github.com/santiagojorda/FIUBA-sistemas-distribuidos"><div class="row"><h3>Sistemas Distribuidos</h3><span class="stars">★ 1</span></div><p>Resúmenes, diapositivas, TPs, finales y más.</p><div class="tags"><span class="tag">Python</span></div></a>
+        <a class="card" data-a="gest" href="https://github.com/santiagojorda/FIUBA-Empresas-base-tecnologica-I"><div class="row"><h3>Empresas de Base Tecnológica I</h3><span class="stars">★ 1</span></div><p>Material y resúmenes.</p></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    © Santiago Jorda · <a href="https://github.com/santiagojorda">github.com/santiagojorda</a>
+  </div>
+</footer>
+
+<script>
+  const botones = document.querySelectorAll('.filter button');
+  const tarjetas = document.querySelectorAll('#lista .card');
+  botones.forEach(b => b.addEventListener('click', () => {
+    botones.forEach(x => x.setAttribute('aria-pressed', x === b));
+    tarjetas.forEach(c => c.classList.toggle('hidden', b.dataset.f !== 'all' && c.dataset.a !== b.dataset.f));
+  }));
+</script>
+</body>
+</html>
