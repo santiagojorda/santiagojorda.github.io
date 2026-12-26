@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>About us — LIKKEN</title>
+<link rel="icon" type="image/svg+xml" href="media/isotipo-accent.svg" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body class="plain">
+<header class="site-header">
+  <a class="icon search" href="buscar.html" aria-label="Buscar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7.5" /><path d="m16.5 16.5 5 5" /></svg></a>
+  <button class="icon menu-toggle" type="button" aria-expanded="false" aria-label="Abrir menú"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" /></svg></button>
+  <ul class="nav left"><li><a href="blog.html">Blog</a></li><li><a href="salidas.html">Comunidad</a></li></ul>
+  <a class="logo" href="index.html" aria-label="LIKKEN, ir al inicio">
+    <img class="logotipo light" src="media/logotipo-paper.svg" alt="LIKKEN" />
+    <img class="logotipo dark" src="media/logotipo-ink.svg" alt="" />
+    <img class="logotipo outline" src="media/logotipo-contorno.svg" alt="" />
+  </a>
+  <ul class="nav right"><li><a href="shop.html">Shop</a></li><li><a href="nosotros.html" aria-current="page">About us</a></li></ul>
+  <div class="icons">
+    <a class="icon" href="#contacto" aria-label="Log in"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.5" /><path d="M3 21c1-4 5-5 9-5s8 1 9 5Z" /></svg></a>
+    <a class="icon" href="shop.html" aria-label="Cart"><svg viewBox="0 0 24 24"><path d="M4 7h16v15H4ZM8 9V5a4 3 0 0 1 8 0v4" /></svg></a>
+  </div>
+</header>
+<main>
+<article class="article"><h1>About us</h1><img src="media/sunset-rocks-1600.webp" alt="" /><p>Escalar no es solamente ascender. Es una forma de habitar el mundo.</p><p>Habitar la roca significa aprender a leerla, entender sus formas, respetar sus tiempos y descubrir todo aquello que sucede sobre ella desde mucho antes de que lleguemos. Cada grieta, textura y líquen cuenta una historia construida a lo largo de miles de años.</p><p>LIKKEN nace de esa manera de observar. Entiende la escalada como una práctica que combina movimiento, curiosidad, aprendizaje y comunidad. No busca separar el entrenamiento de la experiencia, ni el rendimiento del disfrute. Entrenar, viajar, compartir, contemplar, frustrarse, volver a intentar y celebrar los pequeños avances forman parte del mismo recorrido.</p><p>LIKKEN es un proyecto de entrenamiento, viajes y experiencias de escalada pensado para acompañar a personas con intereses y objetivos diversos.</p><p>Más que ofrecer un servicio, propone construir recorridos personalizados. Algunas personas llegan buscando destrabar un proyecto, otras quieren conocer nuevos lugares, mejorar su técnica, prepararse físicamente o simplemente empezar a escalar. Todas esas búsquedas tienen lugar dentro de LIKKEN.</p><p>LIKKEN entiende la escalada como una forma de explorar el mundo, habitar la naturaleza y generar vínculos con otras personas.</p><img src="media/lake-spires-1600.webp" alt="" /></article>
+  <section class="newsletter" id="contacto">
+    <div class="newsletter-media">
+      <img src="media/belay-ropes-1600.webp" alt="Cuerdas y equipo de escalada" />
+    </div>
+    <div class="newsletter-copy">
+      <p>Sumate a la comunidad y enterate de la próxima salida.</p>
+      <form action="#" method="post">
+        <input type="email" name="email" placeholder="tu@correo.com" aria-label="Correo electrónico" required />
+        <button type="submit" aria-label="Suscribirme"><span class="long">Suscribirme</span><span class="short" aria-hidden="true">→</span></button>
+      </form>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <ul class="footer-links">
+    <li><a href="buscar.html">Buscar</a></li>
+    <li><a href="privacidad.html">Política de privacidad</a></li>
+    <li><a href="reembolsos.html">Política de reembolsos</a></li>
+    <li><a href="envios.html">Política de envíos</a></li>
+    <li><a href="terminos.html">Términos del servicio</a></li>
+    <li><a href="contacto.html">Información de contacto</a></li>
+  </ul>
+  <div class="footer-bottom">
+    <div class="footer-selects">
+      <select aria-label="Idioma"><option>Español</option><option>English</option></select>
+      <select aria-label="Moneda"><option>Argentina (ARS $)</option><option>Estados Unidos (USD $)</option></select>
+    </div>
+    <ul class="footer-payments" aria-label="Medios de pago">
+      <li><img src="media/pagos/american-express.svg" alt="American Express" width="38" height="24" /></li>
+      <li><img src="media/pagos/apple-pay.svg" alt="Apple Pay" width="38" height="24" /></li>
+      <li><img src="media/pagos/bancontact.svg" alt="Bancontact" width="38" height="24" /></li>
+      <li><img src="media/pagos/google-pay.svg" alt="Google Pay" width="38" height="24" /></li>
+      <li><img src="media/pagos/ideal-wero.svg" alt="iDEAL Wero" width="38" height="24" /></li>
+      <li><img src="media/pagos/mastercard.svg" alt="Mastercard" width="38" height="24" /></li>
+      <li><img src="media/pagos/shop-pay.svg" alt="Shop Pay" width="38" height="24" /></li>
+      <li><img src="media/pagos/union-pay.svg" alt="Union Pay" width="38" height="24" /></li>
+      <li><img src="media/pagos/visa.svg" alt="Visa" width="38" height="24" /></li>
+    </ul>
+    <p>© 2026 LIKKEN</p>
+  </div>
+</footer>
+<script>
+  const header = document.querySelector(".site-header");
+  const SHRINK_DISTANCE = 220, INK_FROM = 0.3;
+  const notice = document.querySelector(".announcement");
+  const plain = document.body.classList.contains("plain");
+  const onScroll = () => {
+    const progress = Math.min(1, window.scrollY / SHRINK_DISTANCE);
+    header.style.setProperty("--p", progress);
+    header.style.setProperty("--top", Math.max(0, (notice?.offsetHeight ?? 0) - window.scrollY) + "px");
+    header.classList.toggle("is-ink", plain || progress > INK_FROM);
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+</script>
+<script src="logo-size.js"></script>
+<script src="cartel.js"></script>
+<script src="menu.js"></script>
+</body>
+</html>
